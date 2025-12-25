@@ -1,5 +1,6 @@
 from scapy.all import rdpcap, IP
 from datetime import datetime
+from src.intel.blocklist import load_blocklist, check_ip
 
 
 def analyze_pcap(pcap_path):
@@ -26,7 +27,17 @@ def analyze_pcap(pcap_path):
 
 if __name__ == "__main__":
     pcap_file = "data/pcaps/sample_http.pcap"
+    blocklist_path = "data/blocklist.txt"
+
+    blocklist = load_blocklist(blocklist_path)
     results = analyze_pcap(pcap_file)
 
-    for r in results[:10]:  # show only first 10 packets
-        print(r)
+    for event in results:
+        src_flagged = check_ip(event["src_ip"], blocklist)
+        dst_flagged = check_ip(event["dst_ip"], blocklist)
+
+        if src_flagged or dst_flagged:
+            event["alert"] = "BLOCKLIST_MATCH"
+            print("[ALERT]", event)
+        else:
+            print("[OK]", event)
