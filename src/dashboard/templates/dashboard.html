@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h2 class="fw-bold mb-0">Alerts Dashboard</h2>
+    <div class="text-secondary small">Latest events and detections</div>
+  </div>
+
+  <form class="d-flex gap-2" method="get" action="{{ url_for('dashboard') }}">
+    <select class="form-select form-select-sm select-neon" name="filter">
+      <option value="ALL" {% if flt=="ALL" %}selected{% endif %}>All</option>
+      <option value="BLOCKLIST_MATCH" {% if flt=="BLOCKLIST_MATCH" %}selected{% endif %}>Blocklist</option>
+      <option value="ABUSEIPDB_MATCH" {% if flt=="ABUSEIPDB_MATCH" %}selected{% endif %}>AbuseIPDB</option>
+    </select>
+    <button class="btn btn-sm btn-outline-neon">Filter</button>
+  </form>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-12 col-md-4">
+    <div class="card card-glow p-3">
+      <div class="text-secondary small">Total Events</div>
+      <div class="fs-3 fw-bold">{{ stats.total }}</div>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="card card-glow p-3">
+      <div class="text-secondary small">Blocklist Alerts</div>
+      <div class="fs-3 fw-bold">{{ stats.blocklist }}</div>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="card card-glow p-3">
+      <div class="text-secondary small">AbuseIPDB Alerts</div>
+      <div class="fs-3 fw-bold">{{ stats.abuseipdb }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-glow p-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+  <div class="fw-semibold">Recent Events</div>
+
+  <div class="d-flex gap-2">
+    <form method="post"
+          action="{{ url_for('run_offline') }}"
+          data-loading="Running offline scan...">
+      <button class="btn btn-sm btn-neon">▶ Run Offline Scan</button>
+    </form>
+
+    <form method="post"
+          action="{{ url_for('clear_db') }}"
+          data-loading="Clearing database...">
+      <button class="btn btn-sm btn-outline-secondary">🧹 Clear DB</button>
+    </form>
+  </div>
+</div>
+
+  <div class="table-responsive">
+    <table class="table table-dark table-hover align-middle mb-0">
+      <thead>
+        <tr class="text-secondary small">
+          <th>Time</th>
+          <th>Src IP</th>
+          <th>Dst IP</th>
+          <th>Proto</th>
+          <th>Alert</th>
+          <th>Abuse Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in events %}
+        <tr>
+          <td class="small">{{ e["timestamp"] }}</td>
+          <td>{{ e["src_ip"] }}</td>
+          <td>{{ e["dst_ip"] }}</td>
+          <td class="small">{{ e["protocol"] }}</td>
+          <td>
+            {% if e["alert"] %}
+              <span class="badge bg-danger">{{ e["alert"] }}</span>
+            {% else %}
+              <span class="badge bg-success">OK</span>
+            {% endif %}
+          </td>
+          <td>{{ e["abuse_score"] if e["abuse_score"] is not none else "-" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="menu-shell p-4 p-md-5">
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div>
+      <h1 class="display-5 fw-bold neon-title">{{ team.project }}</h1>
+      <p class="lead text-secondary">{{ team.subtitle }}</p>
+      <span class="badge badge-soft">University ID: {{ team.uni_id }}</span>
+    </div>
+    <div class="text-md-end small text-secondary">
+      <div class="fw-semibold text-light">Creators</div>
+      {% for m in team.members %}
+        <div>{{ m }}</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <hr class="hr-glow my-4">
+
+  <div class="row g-3">
+  <div class="col-12 col-md-4">
+    <form method="post"
+          action="{{ url_for('run_offline') }}"
+          data-loading="Running offline scan...">
+      <button class="btn btn-neon w-100 py-3">
+        ▶ Run Offline Scan
+      </button>
+    </form>
+  </div>
+
+  <div class="col-12 col-md-4">
+    <a class="btn btn-outline-neon w-100 py-3"
+       href="{{ url_for('dashboard') }}">
+      📊 View Alerts Dashboard
+    </a>
+  </div>
+
+  <div class="col-12 col-md-4">
+    <form method="post"
+          action="{{ url_for('run_live') }}"
+          data-loading="Live sniffing in progress (30s)...">
+      <button class="btn btn-outline-neon w-100 py-3">
+        ⏺ Start Live Sniff (30s)
+      </button>
+    </form>
+  </div>
+</div>
+
+  <p class="mt-4 text-secondary small">
+    Tip: Generate traffic (browse websites) then run scans to populate the dashboard.
+  </p>
+</div>
+{% endblock %}
