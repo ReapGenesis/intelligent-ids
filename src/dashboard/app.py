@@ -9,12 +9,12 @@ init_db()
 TEAM = {
     "project": "Intelligent Intrusion Detection System (IDS)",
     "subtitle": "AbuseIPDB + Local Threat Intelligence",
-    "uni_id": "MHM_2220834",
     "members": [
-        "Mohamed Yacoub (Leader)",
-        "Rami Ahmad Khatatbeh",
-        "Mahmoud Khaled Atiya",
-        "Yahya Amjad Hussein"
+        {"name": "Mohamed Yacoub (Leader)", "id": "2220834"},
+        {"name": "Rami Ahmad Khatatbeh", "id": "0218647"},
+        {"name": "Mahmoud Khaled Atiya", "id": "0225845"},
+        {"name": "Yahya Amjad Hussein", "id": "2220349"},
+        {"name": "Omar Berawi", "id": "2212295"},
     ]
 }
 

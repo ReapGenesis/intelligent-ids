@@ -7,12 +7,6 @@
       <p class="lead text-secondary">{{ team.subtitle }}</p>
       <span class="badge badge-soft">University ID: {{ team.uni_id }}</span>
     </div>
-    <div class="text-md-end small text-secondary">
-      <div class="fw-semibold text-light">Creators</div>
-      {% for m in team.members %}
-        <div>{{ m }}</div>
-      {% endfor %}
-    </div>
   </div>
 
   <hr class="hr-glow my-4">
@@ -49,5 +43,14 @@
   <p class="mt-4 text-secondary small">
     Tip: Generate traffic (browse websites) then run scans to populate the dashboard.
   </p>
+
+<div class="creators-footer mt-4">
+  <div class="fw-semibold mb-2">Creators</div>
+  <div class="creators-grid">
+    {% for m in team.members %}
+      <div class="creator-item">{{ m.name }} — <span class="creator-id">{{ m.id }}</span></div>
+    {% endfor %}
+  </div>
 </div>
+
 {% endblock %}
